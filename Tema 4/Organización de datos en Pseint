@@ -1,0 +1,281 @@
+/************************************************************
+Nombre del programa: Organización de datos en Pseint
+Elaboro: Miguel Angel Papalotzi Mendieta
+Grupo: B
+Fecha: 22/11/2026
+Descripción:
+Programa que permite al usuario seleccionar entre dos ejercicios mediante un menú principal. El primero calcula la serie de ULAM a partir de un número entero positivo, almacenando los resultados en un vector de 30 posiciones hasta llegar a 1 o alcanzar el límite establecido. El segundo calcula las temperaturas en grados Fahrenheit a partir de los sonidos emitidos por un grillo, utilizando un vector para almacenar las temperaturas de las 24 horas de un día y una matriz para registrar las temperaturas de los 7 días de la semana.
+************************************************************/
+
+Algoritmo Organizacion_de_datos
+	
+	Definir opt, num, i, j, cont Como Entero
+	Definir ulam Como Entero
+	Definir s Como Entero
+	Definir tempd, temps Como Real
+	
+	// Definimos las variables que utilizaremos durante la ejecucion del programa
+	
+	// Reservamos espacio para un vector de 30 posiciones para almacenar la serie de ULAM
+	Dimension ulam[30]
+	
+	// Reservamos espacio para un vector de 24 posiciones para almacenar las temperaturas de un dia
+	Dimension tempd[24]
+	
+	// Reservamos espacio para una matriz de 7 filas y 24 columnas para almacenar las temperaturas de una semana
+	Dimension temps[7,24]
+	
+	// Repetimos el menu principal hasta que el usuario seleccione la opcion de salir
+	Repetir
+		
+		Escribir "============================================================"
+		Escribir "                     MENU PRINCIPAL"
+		Escribir "============================================================"
+		Escribir "1. Serie de ULAM"
+		Escribir "   -> Ingresa un numero positivo y el programa calculara"
+		Escribir "      la secuencia matematica hasta llegar a 1 (max. 30)"
+		Escribir ""
+		Escribir "2. Termometro de Grillo"
+		Escribir "   -> Calcula la temperatura en grados Fahrenheit segun los"
+		Escribir "      sonidos de un grillo (0-60 por minuto) para las 24"
+		Escribir "      horas de un dia y los 7 dias de la semana"
+		Escribir ""
+		Escribir "3. Salir"
+		Escribir "   -> Cierra el programa"
+		Escribir "============================================================"
+		Escribir "Seleccione una opcion (1-3): "
+		
+		// Leemos la opcion seleccionada por el usuario
+		Leer opt
+		
+		// Segun la opcion ingresada ejecutamos una actividad diferente
+		Segun opt Hacer
+			
+			1:
+				// Iniciamos el apartado correspondiente a la serie de ULAM
+				
+				// Repetimos la solicitud hasta que el usuario ingrese un numero entero positivo
+				Repetir
+					
+					Escribir "---------------------------------------------------------"
+					Escribir "                    Serie de ULAM"
+					Escribir "---------------------------------------------------------"
+					Escribir "Ingrese un numero entero positivo:"
+					
+					// Leemos el numero ingresado por el usuario
+					Leer num
+					
+					// Verificamos que el numero ingresado sea mayor que cero
+					Si num <= 0 Entonces
+						Escribir "Error: ingrese un numero entero positivo"
+					FinSi
+					
+				Hasta Que num > 0
+				
+				// Inicializamos el contador en 1 porque PSeInt utiliza indices del 1 al 30
+				cont <- 1
+				
+				// Guardamos el primer numero ingresado en la primera posicion del vector
+				ulam[cont] <- num
+				
+				// Calculamos la serie mientras no llegue a 1 y existan posiciones disponibles
+				Mientras num <> 1 Y cont < 30 Hacer
+					
+					// Verificamos si el numero es par mediante el residuo de su division entre 2
+					Si num MOD 2 = 0 Entonces
+						
+						// Si el numero es par lo dividimos entre 2 y conservamos su valor entero
+						num <- Trunc(num / 2)
+						
+					SiNo
+						
+						// Si el numero es impar lo multiplicamos por 3 y le sumamos 1
+						num <- (num * 3) + 1
+						
+					FinSi
+					
+					// Aumentamos el contador para avanzar a la siguiente posicion del vector
+					cont <- cont + 1
+					
+					// Guardamos el nuevo resultado calculado en la posicion correspondiente del vector
+					ulam[cont] <- num
+					
+				FinMientras
+				
+				// Mostramos en pantalla todos los elementos almacenados en el vector
+				Escribir ""
+				Escribir "Serie de ULAM:"
+				Escribir ""
+				
+				// Dibujamos el borde superior de los cuadros que contienen los numeros
+				Para i <- 1 Hasta cont Con Paso 1 Hacer
+					
+					Escribir Sin Saltar "---------"
+					
+				FinPara
+				
+				Escribir "-"
+				
+				// Mostramos los valores almacenados en cada posicion del vector
+				Para i <- 1 Hasta cont Con Paso 1 Hacer
+					
+					Escribir Sin Saltar "| ", ulam[i], " "
+					
+				FinPara
+				
+				Escribir "|"
+				
+				// Dibujamos el borde inferior de los cuadros
+				Para i <- 1 Hasta cont Con Paso 1 Hacer
+					
+					Escribir Sin Saltar "---------"
+					
+				FinPara
+				
+				Escribir "-"
+				
+				// Verificamos si la serie llego a 1 o si alcanzo el limite de 30 elementos
+				Si num = 1 Entonces
+					
+					Escribir ""
+					Escribir "La serie de ULAM llego correctamente a 1"
+					
+				SiNo
+					
+					Escribir ""
+					Escribir "Nota: Se alcanzo el limite maximo de 30 elementos"
+					
+				FinSi
+				
+				// Usamos Escribir "" para dar un espacio entre lineas :3
+				Escribir ""
+				
+			2:
+				// Iniciamos el apartado correspondiente al termometro de grillo
+				
+				// Solicitamos los sonidos del grillo para calcular las temperaturas de un dia completo
+				Escribir ""
+				Escribir "--- TEMPERATURAS DE UN DIA (24 HORAS) ---"
+				
+				// Recorremos las 24 posiciones del vector para registrar cada hora del dia
+				Para i <- 1 Hasta 24 Con Paso 1 Hacer
+					
+					// Repetimos la solicitud hasta que el usuario ingrese una cantidad valida de sonidos
+					Repetir
+						
+						Escribir "Hora ", i - 1, " - Ingrese sonidos del grillo (0-60):"
+						
+						// Leemos la cantidad de sonidos registrados por minuto
+						Leer s
+						
+						// Verificamos que la cantidad de sonidos se encuentre dentro del rango permitido
+						Si s < 0 O s > 60 Entonces
+							
+							Escribir "Error: ingrese un valor entre 0 y 60"
+							
+						FinSi
+						
+					Hasta Que s >= 0 Y s <= 60
+					
+					// Calculamos la temperatura en Fahrenheit y la almacenamos en el vector del dia
+					tempd[i] <- (s / 4) + 40
+					
+				FinPara
+				
+				// Mostramos las temperaturas calculadas para cada una de las 24 horas
+				Escribir ""
+				Escribir "TEMPERATURAS DEL DIA (FAHRENHEIT)"
+				
+				// Recorremos el vector para imprimir las temperaturas almacenadas
+				Para i <- 1 Hasta 24 Con Paso 1 Hacer
+					
+					Escribir "Hora ", i - 1, ": ", tempd[i], " F"
+					
+				FinPara
+				
+				// Iniciamos el registro de temperaturas correspondientes a los 7 dias de la semana
+				Escribir ""
+				Escribir "--- TEMPERATURAS DE UNA SEMANA (7 DIAS X 24 HORAS) ---"
+				
+				// Recorremos las 7 filas de la matriz para representar cada dia de la semana
+				Para i <- 1 Hasta 7 Con Paso 1 Hacer
+					
+					Escribir ""
+					Escribir "Dia ", i, ":"
+					
+					// Recorremos las 24 columnas de la matriz para registrar cada hora del dia
+					Para j <- 1 Hasta 24 Con Paso 1 Hacer
+						
+						// Repetimos la solicitud hasta recibir una cantidad valida de sonidos
+						Repetir
+							
+							Escribir "Hora ", j - 1, " - Ingrese sonidos del grillo (0-60):"
+							
+							// Leemos la cantidad de sonidos registrados por minuto
+							Leer s
+							
+							// Comprobamos que el valor ingresado este dentro del rango permitido
+							Si s < 0 O s > 60 Entonces
+								
+								Escribir "Error: ingrese un valor entre 0 y 60"
+								
+							FinSi
+							
+						Hasta Que s >= 0 Y s <= 60
+						
+						// Calculamos la temperatura y la almacenamos en la posicion correspondiente de la matriz
+						temps[i,j] <- (s / 4) + 40
+						
+					FinPara
+					
+				FinPara
+				
+				// Mostramos todas las temperaturas almacenadas en la matriz semanal
+				Escribir ""
+				Escribir "MATRIZ DE TEMPERATURAS SEMANALES (FAHRENHEIT)"
+				
+				// Recorremos las filas de la matriz para mostrar cada uno de los 7 dias
+				Para i <- 1 Hasta 7 Con Paso 1 Hacer
+					
+					Escribir ""
+					Escribir "Dia ", i, ":"
+					
+					// Recorremos las columnas para mostrar las 24 temperaturas correspondientes a cada dia
+					Para j <- 1 Hasta 24 Con Paso 1 Hacer
+						
+						Escribir Sin Saltar "Hora ", j - 1, ": "
+						Escribir Sin Saltar temps[i,j], " F | "
+						
+					FinPara
+					
+					Escribir ""
+					
+				FinPara
+				
+				Escribir ""
+				
+			3:
+				// Mostramos un mensaje antes de finalizar la ejecucion del programa
+				Escribir ""
+				Escribir "Saliendo del programa..."
+				
+			De Otro Modo:
+				
+				// Informamos al usuario cuando selecciona una opcion que no existe en el menu
+				Escribir ""
+				Escribir "Opcion no valida. Intente de nuevo"
+				
+				
+		FinSegun
+		
+		// Esperamos a que el usuario revise los resultados antes de regresar al menu
+		Si opt <> 3 Entonces
+			Escribir ""
+			Escribir "Presione una tecla para regresar al menu principal..."
+			Esperar Tecla
+		FinSi
+		
+		// Finalizamos la repeticion del menu cuando el usuario selecciona la opcion 3
+	Hasta Que opt = 3
+	
+FinAlgoritmo
