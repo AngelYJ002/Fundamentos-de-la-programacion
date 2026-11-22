@@ -1,0 +1,626 @@
+/************************************************************
+Nombre del programa: Organización de datos en C
+Elaboro: Miguel Angel Papalotzi Mendieta
+Grupo: B
+Fecha: 22/11/2026
+Descripción:
+Programa que permite al usuario seleccionar entre dos ejercicios mediante un menú principal. El primero calcula la serie de ULAM a partir de un número entero positivo,
+almacenando los resultados en un vector de 30 posiciones hasta llegar a 1 o alcanzar el límite establecido.
+El segundo calcula las temperaturas en grados Fahrenheit a partir de los sonidos emitidos por un grillo,
+utilizando un vector para almacenar las temperaturas de las 24 horas de un día y una matriz para registrar las temperaturas de los 7 días de la semana.
+************************************************************/
+
+#include <stdio.h>
+#include <limits.h>
+// limits.h Es una biblioteca que permite conocer los límites de almacenamiento de los números enteros y ayuda a evitar errores cuando realizamos operaciones matemáticas con números muy grandes.
+
+// Funcion para solicitar un numero entero dentro de un rango
+int leerEnteroRango(char mensaje[], int minimo, int maximo) {
+    int valor;
+
+    while (1) {
+        printf("%s", mensaje);
+
+        if (scanf_s("%d", &valor) == 1) {
+            while (getchar() != '\n');
+
+            if (valor >= minimo && valor <= maximo) {
+                return valor;
+            }
+        }
+        else {
+            while (getchar() != '\n');
+        }
+
+        printf("Error: ingrese un valor entre %d y %d\n", minimo, maximo);
+    }
+}
+
+// Funcion para solicitar un numero entero positivo
+long long leerPositivo() {
+    long long valor;
+
+    while (1) {
+        printf("Ingrese un numero entero positivo: ");
+
+        if (scanf_s("%lld", &valor) == 1) {
+            while (getchar() != '\n');
+
+            if (valor > 0) {
+                return valor;
+            }
+        }
+        else {
+            while (getchar() != '\n');
+        }
+
+        printf("Error: ingrese un numero entero positivo\n");
+    }
+}
+
+// Funcion para pausar el programa y permitir revisar los resultados
+void pausar() {
+    printf("\nPresione ENTER para regresar al menu principal...");
+    getchar();
+}
+
+// Funcion principal del programa
+int main() {
+
+    // Definimos las variables que utilizaremos durante la ejecucion del programa
+    int opt, i, j, cont;
+    long long num;
+    int s;
+    int limiteAlcanzado;
+  // long long permite almacenar numeros mas grandes de lo que permite int
+
+    // Reservamos espacio para un vector de 30 posiciones para almacenar la serie de ULAM
+    long long ulam[30];
+
+    // Reservamos espacio para un vector de 24 posiciones para almacenar las temperaturas de un dia
+    float tempd[24];
+
+    // Reservamos espacio para una matriz de 7 filas y 24 columnas para almacenar las temperaturas de una semana
+    float temps[7][24];
+
+    // Repetimos el menu principal hasta que el usuario seleccione la opcion de salir
+    do {
+
+        printf("\n============================================================\n");
+        printf("                     MENU PRINCIPAL\n");
+        printf("============================================================\n");
+        printf("1. Serie de ULAM\n");
+        printf("   -> Calcula la secuencia matematica hasta llegar a 1\n");
+        printf("      utilizando un vector de 30 posiciones\n");
+        printf("\n");
+        printf("2. Termometro de Grillo\n");
+        printf("   -> Calcula las temperaturas de un dia y una semana\n");
+        printf("      utilizando un vector y una matriz\n");
+        printf("\n");
+        printf("3. Salir\n");
+        printf("   -> Cierra el programa\n");
+        printf("============================================================\n");
+
+        // Leemos la opcion seleccionada por el usuario
+        opt = leerEnteroRango("Seleccione una opcion (1-3): ", 1, 3);
+
+        // Segun la opcion ingresada ejecutamos una actividad diferente
+        switch (opt) {
+
+        case 1:
+
+            // Iniciamos el apartado correspondiente a la serie de ULAM
+            printf("\n---------------------------------------------------------\n");
+            printf("                    SERIE DE ULAM\n");
+            printf("---------------------------------------------------------\n");
+
+            // Solicitamos un numero entero positivo al usuario
+            num = leerPositivo();
+
+            // Inicializamos el contador en cero porque C utiliza indices del 0 al 29
+            cont = 0;
+            limiteAlcanzado = 0;
+
+            // Guardamos el primer numero ingresado en la primera posicion del vector
+            ulam[cont] = num;
+            cont++;
+
+            // Calculamos la serie mientras no llegue a 1 y existan posiciones disponibles
+            while (num != 1 && cont < 30) {
+
+                // Verificamos si el numero es par mediante el residuo de su division entre 2
+                if (num % 2 == 0) {
+
+                    // Si el numero es par lo dividimos entre 2
+                    num = num / 2;
+
+                }
+                else {
+
+                    // Verificamos que la multiplicacion no provoque un desbordamiento
+                    if (num > (LLONG_MAX - 1) / 3) {
+                        limiteAlcanzado = 1;
+                        break;
+                    }
+
+                    // Si el numero es impar lo multiplicamos por 3 y le sumamos 1
+                    num = (num * 3) + 1;
+                }
+
+                // Guardamos el nuevo resultado calculado en la siguiente posicion del vector
+                ulam[cont] = num;
+
+                // Aumentamos el contador para avanzar a la siguiente posicion del vector
+                cont++;
+
+            }
+
+            // Mostramos en pantalla todos los elementos almacenados en el vector
+            printf("\nSERIE DE ULAM:\n\n");
+
+            // Dibujamos el borde superior de los cuadros que contienen los numeros
+            for (i = 0; i < cont; i++) {
+                printf("+------------");
+            }
+            printf("+\n");
+
+            // Mostramos los valores almacenados en cada posicion del vector
+            for (i = 0; i < cont; i++) {
+                printf("| %-10lld ", ulam[i]);
+            }
+            printf("|\n");
+
+            // Dibujamos el borde inferior de los cuadros
+            for (i = 0; i < cont; i++) {
+                printf("+------------");
+            }
+            printf("+\n");
+
+            // Verificamos si la serie llego a 1 o si alcanzo el limite de 30 elementos
+            if (num == 1) {
+                printf("\nLa serie de ULAM llego correctamente a 1\n");
+            }
+            else if (limiteAlcanzado) {
+                printf("\nNo se puede continuar porque el resultado excede el limite numerico\n");
+            }
+            else {
+                printf("\nNota: Se alcanzo el limite maximo de 30 elementos\n");
+            }
+
+            break;
+
+        case 2:
+
+            // Iniciamos el apartado correspondiente al termometro de grillo
+            printf("\n============================================================\n");
+            printf("                 TERMOMETRO DE GRILLO\n");
+            printf("============================================================\n");
+
+            // Solicitamos los sonidos del grillo para calcular las temperaturas de un dia completo
+            printf("\n--- TEMPERATURAS DE UN DIA (24 HORAS) ---\n");
+
+            // Recorremos las 24 posiciones del vector para registrar cada hora del dia
+            for (i = 0; i < 24; i++) {
+
+                // Solicitamos la cantidad de sonidos registrados por minuto
+                printf("\nHora %d\n", i);
+
+                // Validamos que la cantidad de sonidos se encuentre dentro del rango permitido
+                s = leerEnteroRango("Ingrese sonidos del grillo (0-60): ", 0, 60);
+
+                // Calculamos la temperatura en Fahrenheit y la almacenamos en el vector del dia
+                tempd[i] = (s / 4.0) + 40;
+
+            }
+
+            // Mostramos las temperaturas calculadas para cada una de las 24 horas en una tabla
+            printf("\n");
+            printf("====================================\n");
+            printf("       TEMPERATURAS DEL DIA\n");
+            printf("====================================\n");
+            printf("| Hora | Temperatura Fahrenheit |\n");
+            printf("------------------------------------\n");
+
+            // Recorremos el vector para imprimir las temperaturas almacenadas
+            for (i = 0; i < 24; i++) {
+                printf("| %02d   | %10.2f F         |\n", i, tempd[i]);
+            }
+
+            printf("====================================\n");
+
+            // Iniciamos el registro de temperaturas correspondientes a los 7 dias de la semana
+            printf("\n--- TEMPERATURAS DE UNA SEMANA (7 DIAS X 24 HORAS) ---\n");
+
+            // Recorremos las 7 filas de la matriz para representar cada dia de la semana
+            for (i = 0; i < 7; i++) {
+
+                printf("\nDIA %d\n", i);
+
+                // Recorremos las 24 columnas de la matriz para registrar cada hora del dia
+                for (j = 0; j < 24; j++) {
+
+                    // Solicitamos la cantidad de sonidos registrados por minuto
+                    printf("Hora %d\n", j);
+
+                    // Validamos que la cantidad de sonidos se encuentre dentro del rango permitido
+                    s = leerEnteroRango("Ingrese sonidos del grillo (0-60): ", 0, 60);
+
+                    // Calculamos la temperatura y la almacenamos en la posicion correspondiente de la matriz
+                    temps[i][j] = (s / 4.0) + 40;
+
+                }
+
+            }
+
+            // Mostramos todas las temperaturas almacenadas en la matriz semanal mediante una tabla
+            printf("\n");
+            printf("============================================================\n");
+            printf("             MATRIZ DE TEMPERATURAS SEMANALES\n");
+            printf("============================================================\n");
+
+            // Mostramos los encabezados correspondientes a las 24 horas del dia
+            printf("Dia |");
+
+            for (j = 0; j < 24; j++) {
+                printf(" %02d ", j);
+            }
+
+            printf("\n");
+
+            // Dibujamos una linea divisoria para separar los encabezados de los resultados
+            printf("----");
+
+            for (j = 0; j < 24; j++) {
+                printf("----");
+            }
+
+            printf("\n");
+
+            // Recorremos las filas de la matriz para mostrar cada uno de los 7 dias
+            for (i = 0; i < 7; i++) {
+
+                printf("%02d  |", i);
+
+                // Recorremos las columnas para mostrar las 24 temperaturas correspondientes a cada dia
+                for (j = 0; j < 24; j++) {
+                    printf("%4.0f", temps[i][j]);
+                }
+
+                printf("\n");
+
+            }
+
+            printf("============================================================\n");
+            printf("Temperaturas expresadas en grados Fahrenheit\n");
+
+            break;
+
+        case 3:
+
+            // Mostramos un mensaje antes de finalizar la ejecucion del programa
+            printf("\nSaliendo del programa...\n");
+
+            break;
+
+        }
+
+        // Esperamos a que el usuario revise los resultados antes de regresar al menu
+        if (opt != 3) {
+            pausar();
+        }
+
+        // Finalizamos la repeticion del menu cuando el usuario selecciona la opcion 3
+    } while (opt != 3);
+
+    return 0;
+}
+/************************************************************
+Nombre del programa: Organización de datos
+Elaboro: Miguel Angel Papalotzi Mendieta
+Grupo: B
+Fecha: 22/11/2026
+************************************************************/
+
+#include <stdio.h>
+#include <limits.h>
+// limits.h Es una biblioteca que permite conocer los límites de almacenamiento de los números enteros y ayuda a evitar errores cuando realizamos operaciones matemáticas con números muy grandes.
+
+// Funcion para solicitar un numero entero dentro de un rango
+int leerEnteroRango(char mensaje[], int minimo, int maximo) {
+    int valor;
+
+    while (1) {
+        printf("%s", mensaje);
+
+        if (scanf_s("%d", &valor) == 1) {
+            while (getchar() != '\n');
+
+            if (valor >= minimo && valor <= maximo) {
+                return valor;
+            }
+        }
+        else {
+            while (getchar() != '\n');
+        }
+
+        printf("Error: ingrese un valor entre %d y %d\n", minimo, maximo);
+    }
+}
+
+// Funcion para solicitar un numero entero positivo
+long long leerPositivo() {
+    long long valor;
+
+    while (1) {
+        printf("Ingrese un numero entero positivo: ");
+
+        if (scanf_s("%lld", &valor) == 1) {
+            while (getchar() != '\n');
+
+            if (valor > 0) {
+                return valor;
+            }
+        }
+        else {
+            while (getchar() != '\n');
+        }
+
+        printf("Error: ingrese un numero entero positivo\n");
+    }
+}
+
+// Funcion para pausar el programa y permitir revisar los resultados
+void pausar() {
+    printf("\nPresione ENTER para regresar al menu principal...");
+    getchar();
+}
+
+// Funcion principal del programa
+int main() {
+
+    // Definimos las variables que utilizaremos durante la ejecucion del programa
+    int opt, i, j, cont;
+    long long num;
+    int s;
+    int limiteAlcanzado;
+
+    // Reservamos espacio para un vector de 30 posiciones para almacenar la serie de ULAM
+    long long ulam[30];
+
+    // Reservamos espacio para un vector de 24 posiciones para almacenar las temperaturas de un dia
+    float tempd[24];
+
+    // Reservamos espacio para una matriz de 7 filas y 24 columnas para almacenar las temperaturas de una semana
+    float temps[7][24];
+
+    // Repetimos el menu principal hasta que el usuario seleccione la opcion de salir
+    do {
+
+        printf("\n============================================================\n");
+        printf("                     MENU PRINCIPAL\n");
+        printf("============================================================\n");
+        printf("1. Serie de ULAM\n");
+        printf("   -> Calcula la secuencia matematica hasta llegar a 1\n");
+        printf("      utilizando un vector de 30 posiciones\n");
+        printf("\n");
+        printf("2. Termometro de Grillo\n");
+        printf("   -> Calcula las temperaturas de un dia y una semana\n");
+        printf("      utilizando un vector y una matriz\n");
+        printf("\n");
+        printf("3. Salir\n");
+        printf("   -> Cierra el programa\n");
+        printf("============================================================\n");
+
+        // Leemos la opcion seleccionada por el usuario
+        opt = leerEnteroRango("Seleccione una opcion (1-3): ", 1, 3);
+
+        // Segun la opcion ingresada ejecutamos una actividad diferente
+        switch (opt) {
+
+        case 1:
+
+            // Iniciamos el apartado correspondiente a la serie de ULAM
+            printf("\n---------------------------------------------------------\n");
+            printf("                    SERIE DE ULAM\n");
+            printf("---------------------------------------------------------\n");
+
+            // Solicitamos un numero entero positivo al usuario
+            num = leerPositivo();
+
+            // Inicializamos el contador en cero porque C utiliza indices del 0 al 29
+            cont = 0;
+            limiteAlcanzado = 0;
+
+            // Guardamos el primer numero ingresado en la primera posicion del vector
+            ulam[cont] = num;
+            cont++;
+
+            // Calculamos la serie mientras no llegue a 1 y existan posiciones disponibles
+            while (num != 1 && cont < 30) {
+
+                // Verificamos si el numero es par mediante el residuo de su division entre 2
+                if (num % 2 == 0) {
+
+                    // Si el numero es par lo dividimos entre 2
+                    num = num / 2;
+
+                }
+                else {
+
+                    // Verificamos que la multiplicacion no provoque un desbordamiento
+                    if (num > (LLONG_MAX - 1) / 3) {
+                        limiteAlcanzado = 1;
+                        break;
+                    }
+
+                    // Si el numero es impar lo multiplicamos por 3 y le sumamos 1
+                    num = (num * 3) + 1;
+                }
+
+                // Guardamos el nuevo resultado calculado en la siguiente posicion del vector
+                ulam[cont] = num;
+
+                // Aumentamos el contador para avanzar a la siguiente posicion del vector
+                cont++;
+
+            }
+
+            // Mostramos en pantalla todos los elementos almacenados en el vector
+            printf("\nSERIE DE ULAM:\n\n");
+
+            // Dibujamos el borde superior de los cuadros que contienen los numeros
+            for (i = 0; i < cont; i++) {
+                printf("+------------");
+            }
+            printf("+\n");
+
+            // Mostramos los valores almacenados en cada posicion del vector
+            for (i = 0; i < cont; i++) {
+                printf("| %-10lld ", ulam[i]);
+            }
+            printf("|\n");
+
+            // Dibujamos el borde inferior de los cuadros
+            for (i = 0; i < cont; i++) {
+                printf("+------------");
+            }
+            printf("+\n");
+
+            // Verificamos si la serie llego a 1 o si alcanzo el limite de 30 elementos
+            if (num == 1) {
+                printf("\nLa serie de ULAM llego correctamente a 1\n");
+            }
+            else if (limiteAlcanzado) {
+                printf("\nNo se puede continuar porque el resultado excede el limite numerico\n");
+            }
+            else {
+                printf("\nNota: Se alcanzo el limite maximo de 30 elementos\n");
+            }
+
+            break;
+
+        case 2:
+
+            // Iniciamos el apartado correspondiente al termometro de grillo
+            printf("\n============================================================\n");
+            printf("                 TERMOMETRO DE GRILLO\n");
+            printf("============================================================\n");
+
+            // Solicitamos los sonidos del grillo para calcular las temperaturas de un dia completo
+            printf("\n--- TEMPERATURAS DE UN DIA (24 HORAS) ---\n");
+
+            // Recorremos las 24 posiciones del vector para registrar cada hora del dia
+            for (i = 0; i < 24; i++) {
+
+                // Solicitamos la cantidad de sonidos registrados por minuto
+                printf("\nHora %d\n", i);
+
+                // Validamos que la cantidad de sonidos se encuentre dentro del rango permitido
+                s = leerEnteroRango("Ingrese sonidos del grillo (0-60): ", 0, 60);
+
+                // Calculamos la temperatura en Fahrenheit y la almacenamos en el vector del dia
+                tempd[i] = (s / 4.0) + 40;
+
+            }
+
+            // Mostramos las temperaturas calculadas para cada una de las 24 horas en una tabla
+            printf("\n");
+            printf("====================================\n");
+            printf("       TEMPERATURAS DEL DIA\n");
+            printf("====================================\n");
+            printf("| Hora | Temperatura Fahrenheit |\n");
+            printf("------------------------------------\n");
+
+            // Recorremos el vector para imprimir las temperaturas almacenadas
+            for (i = 0; i < 24; i++) {
+                printf("| %02d   | %10.2f F         |\n", i, tempd[i]);
+            }
+
+            printf("====================================\n");
+
+            // Iniciamos el registro de temperaturas correspondientes a los 7 dias de la semana
+            printf("\n--- TEMPERATURAS DE UNA SEMANA (7 DIAS X 24 HORAS) ---\n");
+
+            // Recorremos las 7 filas de la matriz para representar cada dia de la semana
+            for (i = 0; i < 7; i++) {
+
+                printf("\nDIA %d\n", i);
+
+                // Recorremos las 24 columnas de la matriz para registrar cada hora del dia
+                for (j = 0; j < 24; j++) {
+
+                    // Solicitamos la cantidad de sonidos registrados por minuto
+                    printf("Hora %d\n", j);
+
+                    // Validamos que la cantidad de sonidos se encuentre dentro del rango permitido
+                    s = leerEnteroRango("Ingrese sonidos del grillo (0-60): ", 0, 60);
+
+                    // Calculamos la temperatura y la almacenamos en la posicion correspondiente de la matriz
+                    temps[i][j] = (s / 4.0) + 40;
+
+                }
+
+            }
+
+            // Mostramos todas las temperaturas almacenadas en la matriz semanal mediante una tabla
+            printf("\n");
+            printf("============================================================\n");
+            printf("             MATRIZ DE TEMPERATURAS SEMANALES\n");
+            printf("============================================================\n");
+
+            // Mostramos los encabezados correspondientes a las 24 horas del dia
+            printf("Dia |");
+
+            for (j = 0; j < 24; j++) {
+                printf(" %02d ", j);
+            }
+
+            printf("\n");
+
+            // Dibujamos una linea divisoria para separar los encabezados de los resultados
+            printf("----");
+
+            for (j = 0; j < 24; j++) {
+                printf("----");
+            }
+
+            printf("\n");
+
+            // Recorremos las filas de la matriz para mostrar cada uno de los 7 dias
+            for (i = 0; i < 7; i++) {
+
+                printf("%02d  |", i);
+
+                // Recorremos las columnas para mostrar las 24 temperaturas correspondientes a cada dia
+                for (j = 0; j < 24; j++) {
+                    printf("%4.0f", temps[i][j]);
+                }
+
+                printf("\n");
+
+            }
+
+            printf("============================================================\n");
+            printf("Temperaturas expresadas en grados Fahrenheit\n");
+
+            break;
+
+        case 3:
+
+            // Mostramos un mensaje antes de finalizar la ejecucion del programa
+            printf("\nSaliendo del programa...\n");
+
+            break;
+
+        }
+
+        // Esperamos a que el usuario revise los resultados antes de regresar al menu
+        if (opt != 3) {
+            pausar();
+        }
+
+        // Finalizamos la repeticion del menu cuando el usuario selecciona la opcion 3
+    } while (opt != 3);
+
+    return 0;
+}
