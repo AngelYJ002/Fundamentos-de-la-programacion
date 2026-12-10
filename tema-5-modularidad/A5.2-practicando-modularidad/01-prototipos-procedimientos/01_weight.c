@@ -1,4 +1,4 @@
-#include <stdio.h> // Incluye la biblioteca estándar para entrada y salida de datos en consola.
+#include <stdio.h> 
 
 void Weight(float libras); // Declara el prototipo del procedimiento Weight que recibe libras sin retornar valor.
 
