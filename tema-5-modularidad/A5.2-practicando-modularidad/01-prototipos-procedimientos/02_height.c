@@ -1,4 +1,4 @@
-#include <stdio.h> // Incluye la biblioteca estándar de entrada y salida.
+#include <stdio.h> 
 
 void Height(int metros, float centimetros); // Declara el prototipo del procedimiento Height que recibe metros y centímetros.
 
