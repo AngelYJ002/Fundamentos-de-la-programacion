@@ -5,7 +5,7 @@ void Weight(float libras); // Declara el prototipo del procedimiento Weight que 
 int main(void) { // Define la función principal donde inicia la ejecución del programa.
     float pesoLibras = 150.0f; // Asigna un valor de prueba en libras para comprobar el procedimiento.
     Weight(pesoLibras); // Llama al procedimiento Weight enviando el peso en libras como argumento.
-    return 0; // Indica que el programa terminó correctamente.
+    return 0;
 }
 
 void Weight(float libras) { // Define el cuerpo del procedimiento Weight con su parámetro en libras.
